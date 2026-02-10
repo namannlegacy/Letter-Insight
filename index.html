@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secret Nazar Insight</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #000428, #004e92);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .box {
+      background: rgba(0,0,0,0.6);
+      padding: 25px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 350px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    button {
+      padding: 12px 20px;
+      background: #ff9800;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>👀 Koi Tumpe Nazar Rakhta Hai</h2>
+  <p>Apne naam ka first letter dalo</p>
+
+  <input type="text" id="userLetter" maxlength="1" placeholder="A - Z">
+
+  <button onclick="reveal()">Reveal Now</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  function reveal() {
+    const userInput = document.getElementById("userLetter").value.toUpperCase();
+    const resultDiv = document.getElementById("result");
+
+    if (!userInput.match(/[A-Z]/)) {
+      resultDiv.innerHTML = "⚠️ Please ek valid letter dalo (A-Z)";
+      return;
+    }
+
+    const alphabets = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const filtered = alphabets.filter(l => l !== userInput);
+
+    const randomIndex = Math.floor(Math.random() * filtered.length);
+    const secretLetter = filtered[randomIndex];
+
+    resultDiv.innerHTML = `
+      😶‍🌫️ Ek baat chhupi hui hai...<br><br>
+      Tumhare upar nazar <b>"${secretLetter}"</b> naam ke insaan ne rakhi hui hai 👁️<br>
+      Woh saamne se kuch nahi bolta, lekin sab notice karta hai…
+    `;
+  }
+</script>
+
+</body>
+</html>
